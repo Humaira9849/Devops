@@ -1,0 +1,103 @@
+Your Git commands are correct. The problem is **GitHub authentication or repository permission**, not your local Git branch.
+
+Your error:
+
+```plaintext
+remote: Permission to Humaira9849/MyGit.git denied to Humaira9849.
+fatal: unable to access ... error: 403
+```
+
+A `403` means GitHub understood your request but is refusing permission to push to that repository.
+
+## **1. Why is this happening?**
+
+GitHub no longer accepts your normal GitHub account password for HTTPS Git operations.
+
+You need one of these authentication methods:
+
+1. Personal Access Token (PAT).
+2. SSH key authentication.
+
+For now, let's use a Personal Access Token because it is easier to understand.
+
+## **2. Generate a GitHub Personal Access Token**
+
+[Clone a private repository with FGPAT from Github - DEV Community](https://images.openai.com/static-rsc-4/RPb2ziuS-8xriymQYF32e3OTEz6FxhjGiGylbNO1XXjxhhg1EXl5j2LIuhh4pTT846nno6b1eNfix98-lJ_00bZbD9O4vw6WOld7TcgGyU6UBC-qvww3Pls9Co5aGk0R23UZD0h8VmUVFQfSFoK70tGmGvGNV3X4DwsgegH7-4w?purpose=inline)
+
+[dev.to](https://dev.to/hyperkai/clone-a-private-repository-with-fgpat-from-github-1bkf?utm_source=chatgpt.com)
+
+1. Log in to [GitHub](https://github.com/?utm_source=chatgpt.com).
+2. Open Settings.
+3. Select Developer settings.
+4. Select Personal access tokens.
+5. Select Fine-grained tokens.
+6. Click Generate new token.
+7. Give it a name, such as `EC2-Git`.
+8. Select the repository `MyGit`.
+9. Under Repository permissions, set **Contents: Read and write**.
+10. Generate the token and copy it.
+
+**Important:** Never share your token with anyone or paste it into this chat.
+
+## **3. Check your remote URL**
+
+On your EC2 terminal, run:
+
+```bash
+git remote -v
+```
+
+Expected format:
+
+```plaintext
+origin  https://github.com/Humaira9849/MyGit.git (fetch)
+origin  https://github.com/Humaira9849/MyGit.git (push)
+```
+
+If this is your repository, the URL is correct.
+
+## **4. Push your code again**
+
+Run:
+
+```bash
+git push -u origin main
+```
+
+When Git asks:
+
+```plaintext
+Username:
+```
+
+Enter your GitHub username.
+
+When it asks:
+
+```plaintext
+Password:
+```
+
+Paste your Personal Access Token instead of your GitHub password.
+
+Note: The terminal won't display characters while you paste the token. That's normal.
+
+## **5. Important interview questions**
+
+**Q1. Why do we use a Personal Access Token in GitHub?**
+
+A PAT is used to authenticate Git operations over HTTPS instead of using an account password.
+
+**Q2. What does HTTP 403 mean?**
+
+It means the server understood the request but denied access due to insufficient permissions or authorization restrictions.
+
+**Q3. Difference between Git and GitHub?**
+
+- Git: Version control system.
+- GitHub: Cloud platform for hosting Git repositories and collaborating with developers.
+
+**One question before you proceed:** Is `MyGit` a repository that you created under your own GitHub account, or does it belong to someone else?
+
+This matters because a token alone cannot give you permission to push to
+another person's repository.
